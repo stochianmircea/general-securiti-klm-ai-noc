@@ -1,6 +1,6 @@
 # NetManager Hosting Enterprise Pro — Manual de utilizare și instalare
 
-**Versiunea 1.29.3** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
+**Versiunea 1.29.4** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
 
 > NetManager Hosting rulează pe un server Ubuntu dedicat sau într-un container LXC pe Proxmox. Administrarea se face dintr-un panou web pe portul `8443`, cu autentificare în doi pași (2FA). Platforma e construită pe o arhitectură cu privilegii separate: nimic din interfața web nu rulează ca `root`.
 
@@ -73,7 +73,7 @@ Platforma e împărțită în module. Toate cele de mai jos sunt **implementate*
 | **FTP / SFTP** | Acces SFTP izolat (chroot) pe cont |
 | **Certificate SSL** | Let's Encrypt (client ACME) cu reînnoire automată |
 | **Reselleri** | Conturi de reseller cu pachete permise și limite |
-| **Aplicații** | Instalator dintr-un clic (ca Softaculous): WordPress, Joomla, phpMyAdmin, Nextcloud; pentru WordPress, și un panou de **module și teme** legat la wordpress.org (căutare, instalare, activare, actualizare în masă, ștergere). Versiunea se ia singură de la producător și se verifică cu suma publicată de el; actualizare dintr-un clic, cu copie de siguranță înainte și revenire automată dacă ceva cade; clonă / site de probă pentru WordPress |
+| **Aplicații** | Instalator dintr-un clic (ca Softaculous): WordPress, Joomla, phpMyAdmin, Nextcloud, Matomo, phpBB, OpenCart, Drupal; actualizare automată (opțională, pe instalare); pentru WordPress, și un panou de **module și teme** legat la wordpress.org (căutare, instalare, activare, actualizare în masă, ștergere). Versiunea se ia singură de la producător și se verifică cu suma publicată de el; actualizare dintr-un clic, cu copie de siguranță înainte și revenire automată dacă ceva cade; clonă / site de probă pentru WordPress |
 
 ### DNS și e-mail
 
