@@ -1,6 +1,6 @@
 # NetManager Hosting Enterprise Pro — Manual de utilizare și instalare
 
-**Versiunea 1.29.14** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
+**Versiunea 1.29.15** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
 
 > NetManager Hosting rulează pe un server Ubuntu dedicat sau într-un container LXC pe Proxmox. Administrarea se face dintr-un panou web pe portul `8443`, cu autentificare în doi pași (2FA). Platforma e construită pe o arhitectură cu privilegii separate: nimic din interfața web nu rulează ca `root`.
 
