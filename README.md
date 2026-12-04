@@ -1,6 +1,6 @@
 # NetManager Hosting Enterprise Pro — Manual de utilizare și instalare
 
-**Versiunea 1.26.0** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie.
+**Versiunea 1.29.2** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
 
 > NetManager Hosting rulează pe un server Ubuntu dedicat sau într-un container LXC pe Proxmox. Administrarea se face dintr-un panou web pe portul `8443`, cu autentificare în doi pași (2FA). Platforma e construită pe o arhitectură cu privilegii separate: nimic din interfața web nu rulează ca `root`.
 
@@ -73,7 +73,7 @@ Platforma e împărțită în module. Toate cele de mai jos sunt **implementate*
 | **FTP / SFTP** | Acces SFTP izolat (chroot) pe cont |
 | **Certificate SSL** | Let's Encrypt (client ACME) cu reînnoire automată |
 | **Reselleri** | Conturi de reseller cu pachete permise și limite |
-| **Aplicații** | Instalator de aplicații (ca Softaculous): WordPress, Joomla etc. |
+| **Aplicații** | Instalator dintr-un clic (ca Softaculous): WordPress, Joomla, phpMyAdmin, Nextcloud. Versiunea se ia singură de la producător și se verifică cu suma publicată de el; actualizare dintr-un clic, cu copie de siguranță înainte și revenire automată dacă ceva cade; clonă / site de probă pentru WordPress |
 
 ### DNS și e-mail
 
@@ -253,6 +253,11 @@ Panoul pornește cu **14 zile de probă**. Pentru licența pe viață, vezi [sec
 - **Docker** (doar admin) → lansezi proiecte din `compose`; porturile se publică doar pe `127.0.0.1` și se expun prin **Reverse proxy** cu SSL.
 - **Backup** → vezi [secțiunea 10](#10-backup-și-recuperare-după-dezastru).
 - **Terminal** → terminal în browser; cel de `root` e **oprit implicit** și se pornește din Setări, cu parolă + 2FA la fiecare sesiune.
+- **API și tokenuri AI** → asistentul AI din panou, cheile tale și tokenii ARIA:
+  - **Cheile tale (BYOK)** — pui oricâte chei pe furnizor (OpenAI, Anthropic, Gemini, Meta), fiecare cu o **etichetă** (`hosting`, `client-x`, `rezerva`) și, dacă vrei, un **buget lunar** de tokeni cu prag de alertă. Cheia se păstrează criptată și nu se mai afișează. Plătești direct la furnizor.
+  - **Tokeni ARIA** — cumperi pachete de la noi; pui tokenul tău ARIA și apeși „Verifică și Confirmă", iar soldul se sincronizează. ARIA e și furnizor în rută.
+  - **Ruta de ieșire** — „Auto" (cheile tale, apoi ARIA) sau **„Rută personalizată"**: un lanț, pasul 1 → pasul 2 → … Dacă un pas nu poate (cheie respinsă, prea multe cereri, buget consumat, sold 0), se trece **singur** la următorul. Sub lanț vezi exact cum se încearcă acum.
+  - **Consumul** se vede pe fiecare etichetă: cereri, tokeni, cost estimat în RON, % din buget. Costul apare numai după ce administratorul pune prețurile furnizorului (RON la 1.000.000 de tokeni).
 
 ---
 
