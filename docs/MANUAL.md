@@ -2,6 +2,8 @@
 
 **Versiunea 1.33.2** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
 
+**NIS2.** Platforma servește **analizelor de risc NIS2** și face parte dintr-o ofertă de **soluții complete pentru conformarea NIS2**: evaluare inițială → analiză de risc → implementare și securizare → mentenanță. Protejăm infrastructura IT a spitalelor, instituțiilor publice și companiilor prin măsuri adaptate riscurilor operaționale — de la identificarea vulnerabilităților până la operarea infrastructurii în condiții de securitate. Ce oferă panoul concret, măsurat, și ce nu acoperă: [secțiunea 14](#14-nis2-ce-oferă-panoul-și-ce-rămâne-organizațional).
+
 > NetManager Hosting rulează pe un server Ubuntu dedicat sau într-un container LXC pe Proxmox. Administrarea se face dintr-un panou web pe portul `8443`, cu autentificare în doi pași (2FA). Platforma e construită pe o arhitectură cu privilegii separate: nimic din interfața web nu rulează ca `root`.
 
 ---
@@ -21,6 +23,8 @@
 11. [Licențiere](#11-licențiere)
 12. [Depanare](#12-depanare)
 13. [Securitate](#13-securitate)
+14. [NIS2: ce oferă panoul și ce rămâne organizațional](#14-nis2-ce-oferă-panoul-și-ce-rămâne-organizațional)
+15. [Arhitectura de hosting, livrare și retenție](#15-arhitectura-de-hosting-livrare-și-retenție)
 
 ---
 
@@ -47,7 +51,7 @@ browser ──HTTPS 8443──▶ nginx ──socket──▶ backend FastAPI (u
 
 ## 2. Funcționalități
 
-Platforma e împărțită în module. Toate cele de mai jos sunt **implementate** în 1.26.0.
+Platforma e împărțită în module. Toate cele de mai jos sunt **implementate** în versiunea acestui manual (rândul „Versiunea” de sus).
 
 ### Nucleu
 
@@ -104,6 +108,7 @@ Platforma e împărțită în module. Toate cele de mai jos sunt **implementate*
 |---|---|
 | **Profilul firmei** | Date firmă, logo, GPS, GeoIP — folosite în banner, facturi, licență |
 | **API și tokenuri** | Tokenuri de API per utilizator, cu drepturi pe zone ([secțiunea 8](#8-api-și-tokenuri)) |
+| **SEO și Webmaster** | Evidența domeniilor, dovada că domeniul e al tău (înregistrare TXT în DNS), audit tehnic (HTTPS, redirecționări, `robots.txt`, sitemap, antete) făcut de un lucrător izolat, fără rețea către rețeaua internă; modulul e generic, fără niciun domeniu scris în cod |
 | **Integrare ARIA** | Asistentul ARIA vede panoul și propune acțiuni, aprobate de pe telefon |
 | **Licență** | Probă 14 zile → licență pe viață ([secțiunea 11](#11-licențiere)) |
 
@@ -187,7 +192,7 @@ Apoi deschizi `https://<IP>:8443` în browser. Continuă cu [Configurare iniția
 Dacă instalezi direct pe o mașină Ubuntu (nu în LXC):
 
 ```bash
-tar -xzf netmanager-hosting-1.26.0.tar.gz
+tar -xzf netmanager-hosting-<versiune>.tar.gz
 cd netmanager-hosting
 sudo bash install.sh
 ```
@@ -316,7 +321,18 @@ curl -s -X POST https://cp.domeniul-tau.ro:8443/api/v1/dns/zones \
 
 ## 9. Actualizări
 
-Din modulul **Actualizări**: urci pachetul noii versiuni (`netmanager-hosting-<versiune>.tar.gz`), panoul îl verifică (SHA-256) și îl aplică prin `systemd`, cu backup automat înainte. Pagina arată jurnalul până la „✓ actualizat la <versiune>".
+Din modulul **Actualizări**: urci pachetul noii versiuni (`netmanager-hosting-<versiune>.tar.gz`), poți completa și suma SHA-256 publicată lângă el, iar panoul îl verifică și îl aplică prin `systemd`. Înainte de aplicare face singur o **copie de siguranță** (codul, baza de date și configurația), iar **dacă instalarea cade, pune la loc versiunea de dinainte**. Pagina arată jurnalul până la „✓ actualizat la <versiune>”.
+
+**Verificarea pachetului înainte de a-l urca.** Fiecare Release are lângă arhivă un fișier `.sha256`. Compară-le:
+
+```bash
+sha256sum netmanager-hosting-<versiune>.tar.gz
+cat netmanager-hosting-<versiune>.tar.gz.sha256
+```
+
+Cele două sume trebuie să fie identice. Linkul care duce mereu la ultima versiune este `https://github.com/stochianmircea/general-securiti-klm-ai-noc/releases/latest/download/netmanager-hosting.tar.gz`.
+
+**Copiile de dinaintea actualizărilor** rămân pe disc până le ștergi din pagină (cea mai nouă nu poate fi ștearsă). Detalii despre retenție și revenire: [secțiunea 15](#15-arhitectura-de-hosting-livrare-și-retenție).
 
 ---
 
@@ -379,4 +395,38 @@ Dacă licența lipsește după probă, panoul intră în **mod restrâns** (răs
 
 ---
 
-*NetManager Hosting Enterprise Pro © Stochian IT Service. Manual pentru versiunea 1.26.0.*
+## 14. NIS2: ce oferă panoul și ce rămâne organizațional
+
+Directiva (UE) 2022/2555 (NIS2) cere entităților vizate (spitale, instituții publice, companii din sectoare esențiale și importante) **măsuri de gestionare a riscurilor de securitate cibernetică** (art. 21 alin. 2, literele a–j). NetManager Hosting acoperă partea **tehnică** a infrastructurii de găzduire și produce **probe** pentru ea. **Conformitatea rămâne a entității**: politici, responsabilitatea conducerii, instruire, proceduri de incident și raportare către autoritate nu se obțin prin instalarea unui produs.
+
+| Măsură NIS2 | Ce oferă panoul (măsurat) |
+|---|---|
+| Analiza riscurilor și securitatea sistemelor | Inventar de conturi, site-uri, domenii și certificate; audit tehnic al domeniilor; model de registru de riscuri |
+| Gestionarea incidentelor | Jurnal de audit cu lanț SHA-256, jurnale de autentificare, fail2ban, veghe la 5 minute cu alarme pe e-mail și ntfy |
+| Continuitatea (backup, recuperare) | Backup pe cont și pe server cu rotație, destinații criptate, verificarea copiilor, restaurare pe server nou |
+| Lanțul de aprovizionare | Pachete verificate prin SHA-256, aplicații cu sumă de la producător, fără telemetrie |
+| Mentenanță și vulnerabilități | Actualizări cu copie și revenire, actualizarea aplicațiilor dintr-un clic, „Repară permisiunile”, teste înainte de fiecare publicare |
+| Criptografie | HTTPS cu Let's Encrypt și reînnoire automată, backup criptat, parole Argon2id |
+| Controlul accesului | Roluri și perimetre, conturi izolate, SFTP în chroot, tokenuri API cu zone, 2FA obligatoriu pentru administratori |
+
+**Ce NU acoperă panoul:** politicile scrise, instruirea personalului, procedura de incident și notificarea către autoritate, evaluarea furnizorilor, securitatea fizică, rețeaua internă a entității (stații, echipamente medicale sau industriale), responsabilitatea conducerii. Un raport tehnic fără constatări nu înseamnă „în siguranță”.
+
+**În pregătire:** modulul **Optimizare, Curățare și Audit Securitate (NIS2)** — inventar și audit numai în citire (dry-run), apoi curățare cu carantină și revenire, cu raport JSON / Markdown și corespondență NIS2. Nu e în pachetul curent.
+
+Corespondența completă, litera cu litera, cu limitele ei, este în [docs/NIS2_RISK_AUDIT.md](https://github.com/stochianmircea/general-securiti-klm-ai-noc/blob/main/docs/NIS2_RISK_AUDIT.md).
+
+---
+
+## 15. Arhitectura de hosting, livrare și retenție
+
+- **Contul pe disc:** acasa `/srv/hosting/<cont>` este `root:<cont>` **0751** (cerința SFTP chroot) și nu se schimbă niciodată către cont; `public_html` este `<cont>:www-data` 0750; `logs` 0750, `tmp` 0700, `backups` 0700. O rădăcină de cont curată conține numai `backups`, `logs`, `public_html`, `tmp`.
+- **Actualizarea aplicațiilor** lucrează cu `public_html.nou` / `.vechi` în acasa contului; fiindcă acasa e a lui `root`, aceste puține operații le face daemonul privilegiat, iar tot ce e în interiorul contului rămâne la lucrătorul care rulează ca cont. Rezultat: fără `PermissionError`, SFTP-ul neatins.
+- **„Repară permisiunile”** (scutul de pe site): proprietar `<cont>:<cont>`, directoare 755, fișiere 644, fișierele cu parole 600, rădăcina web 750 `<cont>:www-data`; nu urmează legături simbolice și nu atinge acasa.
+- **Livrarea unei versiuni:** teste → depozit privat → pachet public curat (domeniile proprii înlocuite cu exemple neutre, scanare de secrete) → Release GitHub cu arhiva, fișierul `.sha256` și scriptul de instalare → încărcare în pagina Actualizări. După publicare se verifică: instalarea, fiecare site găzduit, rădăcinile conturilor și jurnalul de audit.
+- **Retenție:** ultimele 5 pachete urcate se păstrează automat; copiile de dinaintea actualizărilor se șterg din pagină; backup-urile au rotație configurabilă. **Sesiunile PHP din `tmp`-ul contului nu se curăță singure** (curățarea e în modulul planificat).
+
+Descrierea completă: [docs/CPANEL_ARCHITECTURE_1.33.2.md](https://github.com/stochianmircea/general-securiti-klm-ai-noc/blob/main/docs/CPANEL_ARCHITECTURE_1.33.2.md).
+
+---
+
+*NetManager Hosting Enterprise Pro © Stochian IT Service. Manual pentru versiunea 1.33.2.*
