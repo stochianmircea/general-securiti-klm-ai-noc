@@ -1,6 +1,6 @@
 # NetManager Hosting Enterprise Pro — Manual de utilizare și instalare
 
-**Versiunea 1.33.1** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
+**Versiunea 1.33.2** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
 
 > NetManager Hosting rulează pe un server Ubuntu dedicat sau într-un container LXC pe Proxmox. Administrarea se face dintr-un panou web pe portul `8443`, cu autentificare în doi pași (2FA). Platforma e construită pe o arhitectură cu privilegii separate: nimic din interfața web nu rulează ca `root`.
 
@@ -245,7 +245,7 @@ Panoul pornește cu **14 zile de probă**. Pentru licența pe viață, vezi [sec
 > Interfață comercială: listele lungi arată **primii 10 + căutare + „next"**, iar la **Editează** se deschide doar elementul respectiv, cu tot ce ține de el într-un loc.
 
 - **Conturi hosting** → „Adaugă cont": alegi domeniul principal, pachetul și versiunea PHP. Fiecare cont are utilizatorul lui de sistem și e izolat în `/srv/hosting/<cont>`.
-- **Site-uri / Domenii** → adaugi domenii și subdomenii; vhost-ul nginx se generează automat.
+- **Site-uri / Domenii** → adaugi domenii și subdomenii; vhost-ul nginx se generează automat. Pe fiecare site cu director web, administratorul și revânzătorul au butonul **Repară permisiunile** (scutul): resetează recursiv proprietarul și drepturile din directorul web (directoare 755, fișiere 644, fișierele cu parole 600; rădăcina web rămâne 750 `cont:www-data`; acasa contului nu se atinge).
 - **Certificate SSL** → emiti Let's Encrypt pentru domeniile contului; reînnoirea e automată.
 - **Baze de date** → creezi baze MariaDB și utilizatori, cu drepturi.
 - **E-mail** → creezi căsuțe pe domeniu; panoul configurează SPF/DKIM/DMARC. **Webmail** (Roundcube) e servit de panou.
