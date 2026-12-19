@@ -37,7 +37,7 @@ Model, cu exemple neutre:
 | R4 | Aplicațiile instalate (CMS) | Versiune veche cu vulnerabilități cunoscute | 4 | 4 | 16 | Actualizare dintr-un clic cu copie înainte și revenire automată | Reducere: actualizare la termen |
 | R5 | Datele clienților | Pierdere prin defecțiune sau ștergere | 2 | 5 | 10 | Backup cu rotație, destinații criptate, verificarea copiilor, recuperare pe server nou | Reducere: test de restaurare periodic |
 | R6 | Panoul | Actualizare eșuată | 3 | 3 | 9 | Copie de siguranță înainte; revenire automată; verificare SHA-256 a pachetului | Reducere |
-| R7 | Mediul de lucru | Resturi neurmărite (sesiuni, arhive vechi, copii) cresc suprafața de atac și consumă disc | 4 | 2 | 8 | Parțial: ștergere manuală din pagina Actualizări | Reducere: inventar în citire din 1.34.0; curățare cu carantină și revenire din 1.35.0 (măsurată în laborator, pe server real la prima folosire) |
+| R7 | Mediul de lucru | Resturi neurmărite (sesiuni, arhive vechi, copii) cresc suprafața de atac și consumă disc | 4 | 2 | 8 | Parțial: ștergere manuală din pagina Actualizări | Reducere: inventar în citire din 1.34.0; curățare cu carantină și revenire din 1.35.0 (măsurată în laborator și pe un server de producție) |
 
 Valorile P și I din model sunt **ilustrative**; în fiecare analiză reală ele se stabilesc cu entitatea.
 
@@ -69,7 +69,7 @@ Starea se referă la **funcționalitatea panoului**, nu la entitate.
 
 ## 6. Modulul „Optimizare, Curățare și Audit Securitate (NIS2)” — citirea (1.34.0) și aplicarea cu carantină (1.35.0)
 
-**Stare:** Etapa 1 (citire) e în pachetul **1.34.0** (pagina „Igienă și audit”, administrator, și comanda `nmh-admin hygiene-scan`); a fost verificată pe conturi Linux reale într-un mediu de laborator, iar rularea pe un server de producție se măsoară la prima folosire. **Etapa 2 (aplicarea)** e în pachetul **1.35.0**, verificată pe conturi Linux reale într-un mediu de laborator; pe serverul de producție se măsoară la prima folosire. **Nu e în pachetul 1.35.0:** comprimarea jurnalelor și regula `logrotate` (planificate, fără dată). Cele două etape:
+**Stare:** Etapa 1 (citire) e în pachetul **1.34.0** (pagina „Igienă și audit”, administrator, și comanda `nmh-admin hygiene-scan`); a fost verificată pe conturi Linux reale într-un mediu de laborator, iar rularea pe un server de producție se măsoară la prima folosire. **Etapa 2 (aplicarea)** e în pachetul **1.35.0**, verificată pe conturi Linux reale într-un mediu de laborator și **măsurată pe un server de producție** (mutare în carantină, restaurare, excepții documentate); ștergerea definitivă nu a fost încă încercată acolo. **Nu e în pachetul 1.35.0:** comprimarea jurnalelor și regula `logrotate` (planificate, fără dată). Cele două etape:
 
 **Etapa 1 — citire (dry-run; din 1.34.0):**
 
