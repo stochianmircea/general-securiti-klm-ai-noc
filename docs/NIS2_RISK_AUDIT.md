@@ -1,6 +1,6 @@
 # NetManager Hosting — analiza de risc NIS2 și corespondența cu măsurile panoului
 
-Versiunea documentului: valabil pentru NetManager Hosting **1.35.3**. Stare: **măsurat** înseamnă rulat și verificat cu rezultat; **dedus** înseamnă tras din cod sau din configurație, fără rulare pe un server real; **planificat** înseamnă că nu există încă în pachet.
+Versiunea documentului: valabil pentru NetManager Hosting **1.35.4**. Stare: **măsurat** înseamnă rulat și verificat cu rezultat; **dedus** înseamnă tras din cod sau din configurație, fără rulare pe un server real; **planificat** înseamnă că nu există încă în pachet.
 
 ## 1. Poziționare
 
@@ -69,7 +69,7 @@ Starea se referă la **funcționalitatea panoului**, nu la entitate.
 
 ## 6. Modulul „Optimizare, Curățare și Audit Securitate (NIS2)” — citirea (1.34.0) și aplicarea cu carantină (1.35.0)
 
-**Stare:** Etapa 1 (citire) e în pachetul **1.34.0** (pagina „Igienă și audit”, administrator, și comanda `nmh-admin hygiene-scan`); a fost verificată pe conturi Linux reale într-un mediu de laborator, iar rularea pe un server de producție se măsoară la prima folosire. **Etapa 2 (aplicarea)** e în pachetul **1.35.0**, verificată pe conturi Linux reale într-un mediu de laborator și **măsurată pe un server de producție** (mutare în carantină, restaurare, excepții documentate); ștergerea definitivă nu a fost încă încercată acolo. **Din 1.35.3** pachetul instalează și o regulă `logrotate` pentru jurnalele nginx ale site-urilor (zilnic, 14 zile, comprimate; o schimbare permanentă de configurare a serverului, editabilă); rotația propriu-zisă pe un server de producție se măsoară după instalare. **Nu e în pachetul 1.35.3:** comprimarea jurnalelor de către panou (planificată, fără dată). Cele două etape:
+**Stare:** Etapa 1 (citire) e în pachetul **1.34.0** (pagina „Igienă și audit”, administrator, și comanda `nmh-admin hygiene-scan`); a fost verificată pe conturi Linux reale într-un mediu de laborator, iar rularea pe un server de producție se măsoară la prima folosire. **Etapa 2 (aplicarea)** e în pachetul **1.35.0**, verificată pe conturi Linux reale într-un mediu de laborator și **măsurată pe un server de producție** (mutare în carantină, restaurare, excepții documentate); ștergerea definitivă nu a fost încă încercată acolo. **Din 1.35.4** pachetul instalează și o regulă `logrotate` pentru jurnalele nginx ale site-urilor (zilnic, 14 zile, comprimate; o schimbare permanentă de configurare a serverului, editabilă); rotația propriu-zisă pe un server de producție se măsoară după instalare. **Nu e în pachetul 1.35.4:** comprimarea jurnalelor de către panou (planificată, fără dată). Cele două etape:
 
 **Etapa 1 — citire (dry-run; din 1.34.0):**
 
