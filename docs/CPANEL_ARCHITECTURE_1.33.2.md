@@ -134,7 +134,7 @@ Verificarea „rădăcina conturilor” este exact cea care ar fi prins resturil
 | Jurnalele domeniilor (`cont1/logs`) | fără politică automată de rotație sau compresie | dedus din cod |
 | Fișiere ajutătoare lăsate la rădăcina contului sau a directorului de lucru al administratorului (arhive vechi, copii `*-before-*`, `check.php`, `index.php` orfan) | fără politică; se curăță de mână | măsurat (listare) |
 
-Ultimele trei rânduri sunt motivul modulului de **igienă și audit** (secțiunea 8): din 1.34.0 inventarul și auditul se fac numai în citire, iar carantina cu revenire e planificată; nimic nu se șterge direct.
+Ultimele trei rânduri sunt motivul modulului de **igienă și audit** (secțiunea 8): din 1.34.0 inventarul și auditul se fac numai în citire, iar din 1.35.0 curățarea se face prin carantină cu revenire; nimic nu se șterge direct.
 
 ## 7. Arhivare și revenire
 
@@ -143,14 +143,14 @@ Ultimele trei rânduri sunt motivul modulului de **igienă și audit** (secțiun
 - **Revenirea permisiunilor:** „Repară permisiunile” nu își face copie, fiindcă regulile sunt cunoscute și idempotente; rezultatul se vede în audit. Dacă un site avea intenționat alte drepturi (de pildă un director scriibil pentru o aplicație), după reparare se reface setarea respectivă din manager de fișiere.
 - **Backup-ul și recuperarea după dezastru:** copiile se pot verifica periodic (cu cheia de recuperare confirmată) și restaura complet pe un server nou.
 
-## 8. Igienă și audit: citirea (1.34.0) și aplicarea (planificată)
+## 8. Igienă și audit: citirea (1.34.0) și aplicarea cu carantină (1.35.0)
 
 Modulul **Optimizare, Curățare și Audit Securitate (NIS2)**, în două etape:
 
 1. **Citire (dry-run) — în pachetul 1.34.0.** Pagina „Igienă și audit” (numai administrator) și comanda `nmh-admin hygiene-scan` cer daemonului o scanare **numai în citire** (acțiunea `hygiene.scan`, fără cale în parametri): inventar al versiunilor și arhivelor vechi, al resturilor, al sesiunilor și jurnalelor, plus audit de securitate (drepturi, legături simbolice, fișiere suspecte, expunere) cu raport JSON / Markdown, plan de acțiune ca propuneri și corespondență NIS2. Garanții: scanarea nu scrie, nu mută și nu șterge nimic (testat cu un instantaneu al arborelui înainte și după), nu urmează legături simbolice, nu trece în alt sistem de fișiere, are limite de adâncime, de număr de elemente și de timp, iar ce nu s-a citit complet e marcat „incomplet”, nu „curat”; identificatorii sesiunilor nu intră în raport.
-2. **Aplicare — planificată (1.35.0), nu e în pachet.** Numai pe baza unui plan, cu confirmare explicită, **carantină cu manifest și sume SHA-256**, revenire din carantină și jurnal de audit; ștergerea definitivă e o operație separată.
+2. **Aplicare — în pachetul 1.35.0.** Numai pe baza unui plan, în două timpi: previzualizare (nu schimbă nimic; fișier 0600 cu SHA-256, 15 minute, o singură folosință), apoi, cu parola reconfirmată, **mutarea în carantină** (`rename` pe același disc, **manifest 0400 cu sume SHA-256 scris înainte**, reverificarea fiecărui element) și revenire din carantină fără suprascriere; ștergerea definitivă e o operație separată, cu confirmare scrisă. Cererea nu poartă nicio cale: daemonul reconstruiește candidații din cont, tip și identificatori. Acțiunile sunt în `actions/quarantine.py`, separat de `actions/hygiene.py`, care rămâne numai citire. Jurnalul de audit e înlănțuit cu SHA-256 (nu semnat asimetric). Nu sunt în pachet: comprimarea jurnalelor și `logrotate`.
 
-Până la etapa 2, curățarea resturilor din secțiunea 6 se face de mână, cu atenție la ce se șterge; raportul din etapa 1 arată ce și cât.
+Tipurile de resturi care nu au pas executabil (de pildă copiile de actualizare ale panoului, jurnalele) se curăță în continuare de mână; raportul arată ce și cât.
 
 ## 9. Conformitate
 

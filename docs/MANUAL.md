@@ -1,6 +1,6 @@
 # NetManager Hosting Enterprise Pro — Manual de utilizare și instalare
 
-**Versiunea 1.34.1** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
+**Versiunea 1.35.0** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
 
 **NIS2.** Platforma servește **analizelor de risc NIS2** și face parte dintr-o ofertă de **soluții complete pentru conformarea NIS2**: evaluare inițială → analiză de risc → implementare și securizare → mentenanță. Protejăm infrastructura IT a spitalelor, instituțiilor publice și companiilor prin măsuri adaptate riscurilor operaționale — de la identificarea vulnerabilităților până la operarea infrastructurii în condiții de securitate. Ce oferă panoul concret, măsurat, și ce nu acoperă: [secțiunea 14](#14-nis2-ce-oferă-panoul-și-ce-rămâne-organizațional).
 
@@ -108,7 +108,7 @@ Platforma e împărțită în module. Toate cele de mai jos sunt **implementate*
 |---|---|
 | **Profilul firmei** | Date firmă, logo, GPS, GeoIP — folosite în banner, facturi, licență |
 | **API și tokenuri** | Tokenuri de API per utilizator, cu drepturi pe zone ([secțiunea 8](#8-api-și-tokenuri)) |
-| **Igienă și audit (NIS2)** | Inventar al resturilor și audit de securitate, numai în citire, cu raport JSON / Markdown, plan de acțiune și corespondență NIS2 (din 1.34.0; numai administrator) |
+| **Igienă și audit (NIS2)** | Inventar al resturilor și audit de securitate (scanare numai citire), cu raport JSON / Markdown, plan de acțiune și corespondență NIS2; curățarea se aplică numai prin carantină cu revenire (din 1.35.0; numai administrator) |
 | **SEO și Webmaster** | Evidența domeniilor, dovada că domeniul e al tău (înregistrare TXT în DNS), audit tehnic (HTTPS, redirecționări, `robots.txt`, sitemap, antete) făcut de un lucrător izolat, fără rețea către rețeaua internă; modulul e generic, fără niciun domeniu scris în cod |
 | **Integrare ARIA** | Asistentul ARIA vede panoul și propune acțiuni, aprobate de pe telefon |
 | **Licență** | Probă 14 zile → licență pe viață ([secțiunea 11](#11-licențiere)) |
@@ -412,7 +412,7 @@ Directiva (UE) 2022/2555 (NIS2) cere entităților vizate (spitale, instituții 
 
 **Ce NU acoperă panoul:** politicile scrise, instruirea personalului, procedura de incident și notificarea către autoritate, evaluarea furnizorilor, securitatea fizică, rețeaua internă a entității (stații, echipamente medicale sau industriale), responsabilitatea conducerii. Un raport tehnic fără constatări nu înseamnă „în siguranță”.
 
-**Din 1.34.0 — Igienă și audit (numai citire):** modulul **Optimizare, Curățare și Audit Securitate (NIS2)** are acum prima etapă: pagina „Igienă și audit” (numai administrator) sau comanda `nmh-admin hygiene-scan` fac un inventar al resturilor (versiuni și arhive vechi, copii, sesiuni PHP vechi, jurnale) și un audit de securitate (drepturi, legături simbolice, PHP în încărcări, fișiere de depanare expuse, protecția pool-ului PHP, HTTPS), cu raport JSON / Markdown, plan de acțiune și corespondența literelor (a)–(j). Raportul nu modifică nimic. **Planificat (1.35.0, nu e în pachet):** aplicarea planului, cu carantină și revenire.
+**Din 1.34.0 — Igienă și audit (numai citire):** modulul **Optimizare, Curățare și Audit Securitate (NIS2)** are acum prima etapă: pagina „Igienă și audit” (numai administrator) sau comanda `nmh-admin hygiene-scan` fac un inventar al resturilor (versiuni și arhive vechi, copii, sesiuni PHP vechi, jurnale) și un audit de securitate (drepturi, legături simbolice, PHP în încărcări, fișiere de depanare expuse, protecția pool-ului PHP, HTTPS), cu raport JSON / Markdown, plan de acțiune și corespondența literelor (a)–(j). Scanarea nu modifică nimic. **Din 1.35.0** unele pași ai planului se pot aplica din pagină, în doi timpi (previzualizare, apoi parola) și **numai prin carantină**: elementele se mută, nu se șterg, se pot restaura, iar ștergerea definitivă e o acțiune separată, cu confirmare scrisă. **Nu sunt în pachet:** comprimarea jurnalelor și regula `logrotate`.
 
 Corespondența completă, litera cu litera, cu limitele ei, este în [docs/NIS2_RISK_AUDIT.md](https://github.com/stochianmircea/general-securiti-klm-ai-noc/blob/main/docs/NIS2_RISK_AUDIT.md).
 
@@ -424,10 +424,10 @@ Corespondența completă, litera cu litera, cu limitele ei, este în [docs/NIS2_
 - **Actualizarea aplicațiilor** lucrează cu `public_html.nou` / `.vechi` în acasa contului; fiindcă acasa e a lui `root`, aceste puține operații le face daemonul privilegiat, iar tot ce e în interiorul contului rămâne la lucrătorul care rulează ca cont. Rezultat: fără `PermissionError`, SFTP-ul neatins.
 - **„Repară permisiunile”** (scutul de pe site): proprietar `<cont>:<cont>`, directoare 755, fișiere 644, fișierele cu parole 600, rădăcina web 750 `<cont>:www-data`; nu urmează legături simbolice și nu atinge acasa.
 - **Livrarea unei versiuni:** teste → depozit privat → pachet public curat (domeniile proprii înlocuite cu exemple neutre, scanare de secrete) → Release GitHub cu arhiva, fișierul `.sha256` și scriptul de instalare → încărcare în pagina Actualizări. După publicare se verifică: instalarea, fiecare site găzduit, rădăcinile conturilor și jurnalul de audit.
-- **Retenție:** ultimele 5 pachete urcate se păstrează automat; copiile de dinaintea actualizărilor se șterg din pagină; backup-urile au rotație configurabilă. **Sesiunile PHP din `tmp`-ul contului nu se curăță singure**: din 1.34.0 raportul de igienă arată câte sunt vechi, iar curățarea cu carantină e planificată (1.35.0).
+- **Retenție:** ultimele 5 pachete urcate se păstrează automat; copiile de dinaintea actualizărilor se șterg din pagină; backup-urile au rotație configurabilă. **Sesiunile PHP din `tmp`-ul contului nu se curăță singure**: din 1.34.0 raportul de igienă arată câte sunt vechi, iar din 1.35.0 curățarea se face din pagină, prin carantină cu revenire.
 
 Descrierea completă: [docs/CPANEL_ARCHITECTURE_1.33.2.md](https://github.com/stochianmircea/general-securiti-klm-ai-noc/blob/main/docs/CPANEL_ARCHITECTURE_1.33.2.md).
 
 ---
 
-*NetManager Hosting Enterprise Pro © Stochian IT Service. Manual pentru versiunea 1.34.1.*
+*NetManager Hosting Enterprise Pro © Stochian IT Service. Manual pentru versiunea 1.35.0.*
