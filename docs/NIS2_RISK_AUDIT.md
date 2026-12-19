@@ -1,6 +1,6 @@
 # NetManager Hosting — analiza de risc NIS2 și corespondența cu măsurile panoului
 
-Versiunea documentului: valabil pentru NetManager Hosting **1.34.0**. Stare: **măsurat** înseamnă rulat și verificat cu rezultat; **dedus** înseamnă tras din cod sau din configurație, fără rulare pe un server real; **planificat** înseamnă că nu există încă în pachet.
+Versiunea documentului: valabil pentru NetManager Hosting **1.34.1**. Stare: **măsurat** înseamnă rulat și verificat cu rezultat; **dedus** înseamnă tras din cod sau din configurație, fără rulare pe un server real; **planificat** înseamnă că nu există încă în pachet.
 
 ## 1. Poziționare
 
@@ -65,6 +65,7 @@ Starea se referă la **funcționalitatea panoului**, nu la entitate.
 | Actualizarea unui WordPress eșua cu `PermissionError` pe `public_html.nou` | măsurat; cauza: acasa contului e `root:cont` 0751 (cerință SFTP chroot) | Aplicații neactualizate, adică risc R4 crescut | Corectat în 1.33.2: operațiile pe elemente de sus din acasă le face daemonul ([arhitectura](CPANEL_ARCHITECTURE_1.33.2.md), secțiunea 3) |
 | Un cont a strâns 3594 de fișiere `sess_*` în `tmp`, vechi de peste o săptămână | măsurat (listare); cauza dedusă: nicio curățare pe calea `tmp` a contului | Consum de disc și suprafață inutilă; nu e o vulnerabilitate în sine | Inventar cu termen de păstrare din 1.34.0 (se vede câte sesiuni sunt vechi); curățarea, cu carantină, planificată (1.35.0); până atunci, manual |
 | Directorul personal al administratorului de sistem conținea arhive de versiuni vechi, copii `*-before-*`, copii de zonă, `check.php`, `index.php` | măsurat (listare) | Suprafață de atac și dezordine; fișierele de diagnostic lăsate la vedere sunt o expunere clasică | Inventar din 1.34.0 (numai citire; fișierele de diagnostic se propun „de verificat de om”); carantina, planificată (1.35.0) |
+| Prima scanare de igienă pe un server real (1.34.0): 7 conturi, 0,26 s, parcurgere completă | măsurat | 22 de constatări, dintre care zece erau alarme false (fișiere ale codului de bază WordPress, prinse de reguli prea largi); pe un cont, 3620 de sesiuni PHP vechi din 13250 | Regulile corectate în 1.34.1; constatările rămase se verifică de om, raportul nu e verdict |
 
 ## 6. Modulul „Optimizare, Curățare și Audit Securitate (NIS2)” — citirea livrată în 1.34.0, aplicarea planificată
 
