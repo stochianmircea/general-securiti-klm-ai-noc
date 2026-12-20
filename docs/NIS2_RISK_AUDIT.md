@@ -1,6 +1,6 @@
 # NetManager Hosting — analiza de risc NIS2 și corespondența cu măsurile panoului
 
-Versiunea documentului: valabil pentru NetManager Hosting **1.36.0**. Stare: **măsurat** înseamnă rulat și verificat cu rezultat; **dedus** înseamnă tras din cod sau din configurație, fără rulare pe un server real; **planificat** înseamnă că nu există încă în pachet.
+Versiunea documentului: valabil pentru NetManager Hosting **1.37.0**. Stare: **măsurat** înseamnă rulat și verificat cu rezultat; **dedus** înseamnă tras din cod sau din configurație, fără rulare pe un server real; **planificat** înseamnă că nu există încă în pachet.
 
 ## 1. Poziționare
 
