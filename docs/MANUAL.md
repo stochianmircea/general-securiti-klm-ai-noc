@@ -1,6 +1,6 @@
 # NetManager Hosting Enterprise Pro — Manual de utilizare și instalare
 
-**Versiunea 1.38.1** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
+**Versiunea 1.39.0** · Panou de web hosting (echivalent cPanel + WHM + aaPanel), curat, modular, fără telemetrie. Instalare dintr-o comandă pe Proxmox LXC, 14 zile de probă, apoi licență pe viață.
 
 **NIS2.** Platforma servește **analizelor de risc NIS2** și face parte dintr-o ofertă de **soluții complete pentru conformarea NIS2**: evaluare inițială → analiză de risc → implementare și securizare → mentenanță. Protejăm infrastructura IT a spitalelor, instituțiilor publice și companiilor prin măsuri adaptate riscurilor operaționale — de la identificarea vulnerabilităților până la operarea infrastructurii în condiții de securitate. Ce oferă panoul concret, măsurat, și ce nu acoperă: [secțiunea 14](#14-nis2-ce-oferă-panoul-și-ce-rămâne-organizațional).
 
@@ -430,4 +430,4 @@ Descrierea completă: [docs/CPANEL_ARCHITECTURE_1.33.2.md](https://github.com/st
 
 ---
 
-*NetManager Hosting Enterprise Pro © Stochian IT Service. Manual pentru versiunea 1.38.1.*
+*NetManager Hosting Enterprise Pro © Stochian IT Service. Manual pentru versiunea 1.39.0.*
